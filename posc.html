@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Aggregate descriptive analysis of three POSC 100 exams by Isaac Obert." />
+<title>POSC 100 Exam Analysis | Isaac Obert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=math-music-posc-2026" />
+</head>
+<body class="subpage posc-page">
+<header class="site-header">
+<a class="wordmark" href="index.html#top" aria-label="Isaac Obert home">IO<span>.</span></a>
+<nav aria-label="Primary navigation">
+<a href="index.html#about">About</a><a href="math.html">Mathematics</a><a href="posc.html" aria-current="page">POSC data</a><a href="music.html">Music</a><a class="nav-contact" href="mailto:iobert5945@gmail.com">Contact</a>
+</nav>
+</header>
+<main>
+<section class="subpage-hero posc-hero section-shell">
+<p class="eyebrow">Descriptive statistics · work in progress</p>
+<h1>Read the distribution, <em>not just the average.</em></h1>
+<p class="subpage-lede">A deeper look at three POSC 100 exams: center, spread, grade bands, score ranges, and item-level patterns. The v.12 workbook contains no student names or IDs; this page reports group summaries only.</p>
+<div class="hero-stat-strip">
+<div><strong>446</strong><span>exam score records</span></div><div><strong>89–92</strong><span>median range</span></div><div><strong>11–13</strong><span>interquartile range</span></div><div><strong>11.5–15.4</strong><span>sample SD range</span></div>
+</div>
+<p class="data-note">446 is the total number of recorded exam scores across sheets, not a count of unique students. The exam sheets are not linked person by person.</p>
+</section>
+
+<section class="analysis-section">
+<div class="section-shell">
+<div class="section-heading">
+<p class="eyebrow">01 / Compare distributions</p>
+<h2>Where are scores concentrated?</h2>
+<p class="section-intro">Choose an assessment to inspect its five-number summary, standard deviation, and grade composition. The box spans the middle 50% of scores.</p>
+</div>
+<div class="analysis-layout">
+<div class="exam-selector" role="group" aria-label="Select an exam">
+<button type="button" data-exam="midterm" aria-pressed="true">Midterm</button>
+<button type="button" data-exam="exam2" aria-pressed="false">Exam 2</button>
+<button type="button" data-exam="exam3" aria-pressed="false">Exam 3</button>
+</div>
+<div class="distribution-card" aria-live="polite">
+<div class="distribution-head"><div><p class="track-kicker">Score distribution · 0–100</p><h3 id="dist-title">Midterm</h3></div><span id="dist-n" class="sample-size">n = 82 scores</span></div>
+<div class="boxplot-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div>
+<div class="boxplot-track" id="boxplot" role="img" aria-label="Midterm five-number summary from 40 to 100">
+<span class="boxplot-whisker" id="whisker"></span><i class="boxplot-cap boxplot-min" id="min-cap"></i><span class="boxplot-box" id="iqr-box"></span><i class="boxplot-median" id="median-line"></i><i class="boxplot-cap boxplot-max" id="max-cap"></i>
+</div>
+<div class="five-number-row"><span>Min <strong id="stat-min">40</strong></span><span>Q1 <strong id="stat-q1">82.3</strong></span><span>Median <strong id="stat-median">90</strong></span><span>Q3 <strong id="stat-q3">94.8</strong></span><span>Max <strong id="stat-max">100</strong></span></div>
+<div class="stat-grid">
+<div><span>Mean</span><strong id="stat-mean">85.4</strong></div><div><span>Mode</span><strong id="stat-mode">95</strong></div><div><span>Sample SD</span><strong id="stat-sd">13.4</strong></div><div><span>IQR</span><strong id="stat-iqr">12.5</strong></div><div><span>A · 90+</span><strong id="stat-a">52.4%</strong></div><div><span>C or better</span><strong id="stat-c">90.2%</strong></div>
+</div>
+<h4 class="grade-heading">Grade-band composition</h4>
+<div id="grade-bars" class="grade-bars" role="img" aria-label="Midterm grade band percentages"></div>
+<div class="grade-legend"><span><i class="grade-a"></i>A 90–100</span><span><i class="grade-b"></i>B 80–89</span><span><i class="grade-c"></i>C 70–79</span><span><i class="grade-d"></i>D 60–69</span><span><i class="grade-f"></i>F below 60</span></div>
+</div>
+</div>
+<div class="analysis-reading">
+<article><span class="callout-number">01</span><h3>High medians, lower tails</h3><p>Each median is above its mean. A lower tail pulls the average down, so a single mean does not describe the full spread.</p></article>
+<article><span class="callout-number">02</span><h3>Exam 2 varies most</h3><p>Its sample SD is 15.4 points, versus 13.4 on the midterm and 11.5 on Exam 3. Its 6-point minimum also sits far below the central half.</p></article>
+<article><span class="callout-number">03</span><h3>Potential low-end outliers</h3><p>For all three exams, the minimum falls below the 1.5 × IQR lower fence. That flags values for follow-up; by itself, it does not show that any score is an error.</p></article>
+</div>
+</div>
+</section>
+
+<section class="method-section">
+<div class="section-shell">
+<div class="section-heading light-heading">
+<p class="eyebrow">02 / Summary statistics</p>
+<h2>Center, spread, and grade bands.</h2>
+</div>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Assessment</th><th>n</th><th>Mean</th><th>Median</th><th>Mode</th><th>Sample SD</th><th>Min–max</th><th>Q1–Q3</th><th>IQR</th><th>A 90+</th><th>C+</th></tr></thead>
+<tbody>
+<tr><th>Midterm</th><td>82</td><td>85.4</td><td>90</td><td>95</td><td>13.4</td><td>40–100</td><td>82.3–94.8</td><td>12.5</td><td>52.4%</td><td>90.2%</td></tr>
+<tr><th>Exam 2</th><td>184</td><td>87.0</td><td>92</td><td>100</td><td>15.4</td><td>6–100</td><td>83.5–96.5</td><td>13.0</td><td>64.7%</td><td>86.4%</td></tr>
+<tr><th>Exam 3</th><td>180</td><td>86.6</td><td>89</td><td>90</td><td>11.5</td><td>12–100</td><td>83.0–94.0</td><td>11.0</td><td>49.4%</td><td>93.9%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grade-count-grid">
+<article><h3>Midterm</h3><p>A 43 · B 23 · C 8 · D 2 · F 6</p></article>
+<article><h3>Exam 2</h3><p>A 119 · B 29 · C 11 · D 13 · F 12</p></article>
+<article><h3>Exam 3</h3><p>A 89 · B 62 · C 18 · D 6 · F 5</p></article>
+</div>
+</div>
+</section>
+
+<section class="analysis-section item-section">
+<div class="section-shell">
+<div class="section-heading">
+<p class="eyebrow">03 / Look inside the exams</p>
+<h2>Item-level averages tell a different story.</h2>
+<p class="section-intro">For Exams 2 and 3, the workbook reports a multiple-choice section and two written questions. The midterm items have different response counts, so their averages should not be read as matched comparisons.</p>
+</div>
+<div class="table-wrap item-table-wrap">
+<table class="data-table item-table">
+<thead><tr><th>Assessment</th><th>Section / question</th><th>Responses</th><th>Mean points</th><th>Mean % possible</th><th>Median</th><th>Full-score count</th></tr></thead>
+<tbody>
+<tr><th>Midterm</th><td>Q1 / 50</td><td>67</td><td>44.43</td><td>88.9%</td><td>45</td><td>13</td></tr>
+<tr><th>Midterm</th><td>Q2 / 50</td><td>52</td><td>43.02</td><td>86.0%</td><td>45</td><td>11</td></tr>
+<tr><th>Midterm</th><td>Q3 / 50</td><td>25</td><td>43.12</td><td>86.2%</td><td>45</td><td>1</td></tr>
+<tr><th>Midterm</th><td>Q4 / 50</td><td>17</td><td>41.88</td><td>83.8%</td><td>45</td><td>3</td></tr>
+<tr><th>Exam 2</th><td>Multiple choice / 30</td><td>184</td><td>23.39</td><td>78.0%</td><td>24</td><td>29</td></tr>
+<tr><th>Exam 2</th><td>Q16 / 30</td><td>184</td><td>27.46</td><td>91.5%</td><td>30</td><td>139</td></tr>
+<tr><th>Exam 2</th><td>Q17 / 40</td><td>184</td><td>36.14</td><td>90.4%</td><td>40</td><td>94</td></tr>
+<tr><th>Exam 3</th><td>Multiple choice / 30</td><td>180</td><td>24.86</td><td>82.9%</td><td>26</td><td>33</td></tr>
+<tr><th>Exam 3</th><td>Q16 / 30</td><td>180</td><td>25.72</td><td>85.7%</td><td>26</td><td>50</td></tr>
+<tr><th>Exam 3</th><td>Q17 / 40</td><td>180</td><td>35.97</td><td>89.9%</td><td>38</td><td>49</td></tr>
+</tbody>
+</table>
+</div>
+<div class="item-observations">
+<p><strong>Pattern to inspect:</strong> the multiple-choice section has the lowest mean percentage in both Exam 2 (78.0%) and Exam 3 (82.9%). Q17 averages are close across the two exam summaries (90.4% and 89.9%).</p>
+<p>These are assessment-level aggregates only. They do not establish within-student improvement or explain why item performance differs.</p>
+</div>
+</div>
+</section>
+
+<section class="analysis-section methods-section">
+<div class="section-shell methods-grid">
+<div>
+<p class="eyebrow">04 / Method and limits</p>
+<h2>A descriptive analysis, made explicit.</h2>
+</div>
+<div class="prose">
+<p>The analysis summarizes total-score distributions with n, mean, median, mode, sample standard deviation, minimum, maximum, quartiles, and interquartile range. It also shows grade-band counts and question-level means, medians, response counts, and perfect-score counts where available.</p>
+<div class="formula-card">
+<p>Mean: x̄ = Σx / n</p>
+<p>Sample SD: s = √[Σ(x − x̄)² / (n − 1)]</p>
+<p>Interquartile range: IQR = Q3 − Q1</p>
+<p>Lower outlier screen: Q1 − 1.5 × IQR</p>
+</div>
+<p>The score sets have different counts and no record-level ID to link across exams. The figures therefore describe each assessment independently; they do not support a student-by-student growth claim. This work is exploratory and still being revised.</p>
+<p class="source-links">Source: Fall 2026 POSC 100 descriptive statistical analysis workbook, version 12. Only aggregate results are published here; the workbook itself is not posted.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer section-shell">
+<span>© 2026 Isaac Obert</span><span>POSC 100 · descriptive analysis · in progress</span><a href="index.html#teaching">Back to home ↑</a>
+</footer>
+<script>
+(() => {
+ const exams={
+  midterm:{name:'Midterm',n:82,mean:85.4146,median:90,mode:95,sd:13.4357,min:40,q1:82.25,q3:94.75,max:100,iqr:12.5,grades:[43,23,8,2,6],a:52.4,c:90.2},
+  exam2:{name:'Exam 2',n:184,mean:86.9891,median:92,mode:100,sd:15.3999,min:6,q1:83.5,q3:96.5,max:100,iqr:13,grades:[119,29,11,13,12],a:64.7,c:86.4},
+  exam3:{name:'Exam 3',n:180,mean:86.55,median:89,mode:90,sd:11.5475,min:12,q1:83,q3:94,max:100,iqr:11,grades:[89,62,18,6,5],a:49.4,c:93.9}
+ };
+ const colors=['grade-a','grade-b','grade-c','grade-d','grade-f'];
+ const fmt=(n,d=1)=>Number(n).toFixed(d);
+ const setPercent=(id,value)=>document.getElementById(id).style.left=value+'%';
+ const render=(key)=>{
+  const e=exams[key], buttons=document.querySelectorAll('[data-exam]');
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.exam===key)));
+  document.getElementById('dist-title').textContent=e.name;
+  document.getElementById('dist-n').textContent='n = '+e.n+' scores';
+  document.getElementById('stat-min').textContent=e.min;
+  document.getElementById('stat-q1').textContent=fmt(e.q1,e.q1%1?1:0);
+  document.getElementById('stat-median').textContent=e.median;
+  document.getElementById('stat-q3').textContent=fmt(e.q3,e.q3%1?1:0);
+  document.getElementById('stat-max').textContent=e.max;
+  document.getElementById('stat-mean').textContent=fmt(e.mean);
+  document.getElementById('stat-mode').textContent=e.mode;
+  document.getElementById('stat-sd').textContent=fmt(e.sd);
+  document.getElementById('stat-iqr').textContent=fmt(e.iqr,e.iqr%1?1:0);
+  document.getElementById('stat-a').textContent=fmt(e.a)+'%';
+  document.getElementById('stat-c').textContent=fmt(e.c)+'%';
+  const left=e.q1, width=e.q3-e.q1;
+  const whisker=document.getElementById('whisker');
+  whisker.style.left=e.min+'%';whisker.style.width=(e.max-e.min)+'%';
+  setPercent('min-cap',e.min);setPercent('max-cap',e.max);setPercent('median-line',e.median);
+  const box=document.getElementById('iqr-box');box.style.left=left+'%';box.style.width=width+'%';
+  const chart=document.getElementById('boxplot');
+  chart.setAttribute('aria-label',e.name+' five-number summary: '+e.min+', '+e.q1+', '+e.median+', '+e.q3+', '+e.max);
+  document.getElementById('grade-bars').innerHTML=e.grades.map((count,i)=>'<div class="grade-row"><span>'+['A','B','C','D','F'][i]+'</span><div class="grade-track"><i class="'+colors[i]+'" style="width:'+(count/e.n*100).toFixed(1)+'%"></i></div><strong>'+(count/e.n*100).toFixed(1)+'%</strong><small>n='+count+'</small></div>').join('');
+ };
+ document.querySelectorAll('[data-exam]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.exam)));
+ render('midterm');
+})();
+</script>
+</body>
+</html>

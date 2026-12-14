@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="An interactive, visual guide to equable shapes and perfect polychorons by Isaac Obert." />
+<title>Equable Shapes | Isaac Obert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=math-music-posc-2026" />
+</head>
+<body class="subpage math-page">
+<header class="site-header">
+<a class="wordmark" href="index.html#top" aria-label="Isaac Obert home">IO<span>.</span></a>
+<nav aria-label="Primary navigation">
+<a href="index.html#about">About</a>
+<a href="math.html" aria-current="page">Mathematics</a>
+<a href="posc.html">POSC data</a>
+<a href="music.html">Music</a>
+<a class="nav-contact" href="mailto:iobert5945@gmail.com">Contact</a>
+</nav>
+</header>
+<main>
+<section class="subpage-hero section-shell">
+<p class="eyebrow">A visual guide · mathematics in progress</p>
+<h1>When does a shape <em>balance?</em></h1>
+<p class="subpage-lede">Perfect Polychorons starts with a simple question: at what size does a shape’s boundary have the same numerical measure as the space inside it? Follow the idea from polygons to higher dimensions, and use the controls to see the e-point move.</p>
+<div class="hero-actions">
+<a class="button button-dark" href="#cube-lab">Start exploring <span>↓</span></a>
+<a class="text-link" href="https://docs.google.com/document/d/15jbNmVeF6EzIBCNgArEHTOXvjY95raD3X6KByIdaVTs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Read the live draft ↗</a>
+</div>
+<div class="math-hero-equation" aria-label="Boundary measure equals interior measure">
+<span>boundary</span><b>=</b><span>interior</span><i>at one chosen scale</i>
+</div>
+</section>
+
+<section class="concept-section">
+<div class="section-shell concept-grid">
+<div>
+<p class="eyebrow">01 / The question</p>
+<h2>Boundary versus interior</h2>
+</div>
+<div class="prose">
+<p>For a polygon, compare perimeter with area. For a solid, compare surface area with volume. In dimension <em>d</em>, compare the measure along the boundary with the <em>d</em>-dimensional volume inside. An <strong>e-point</strong> is the scale where those numerical values match.</p>
+<p>This is a geometric puzzle with a unit convention built in: perimeter has units of length, area has units of length squared, and so on. Their numerical equality depends on the length unit chosen. In this guide, lengths are measured in the same unit throughout.</p>
+<figure class="scale-figure">
+<svg viewBox="0 0 360 210" role="img" aria-labelledby="scale-title scale-desc">
+<title id="scale-title">A square's perimeter and area meet at one scale</title>
+<desc id="scale-desc">For a square scaled by lambda from side length one, perimeter is four lambda and area is lambda squared. The curves meet at lambda four.</desc>
+<path d="M42 18V176H342" fill="none" stroke="#657178" stroke-width="1.5"/>
+<path d="M42 176L342 101" fill="none" stroke="#29473c" stroke-width="3"/>
+<path d="M42 176Q192 176 342 26" fill="none" stroke="#c65e3b" stroke-width="3"/>
+<path d="M192 18V176M42 136H342" fill="none" stroke="#172229" stroke-dasharray="4 5" opacity=".28"/>
+<circle cx="192" cy="138.5" r="5" fill="#172229"/>
+<text x="196" y="32" font-size="11" fill="#657178">area = λ²</text>
+<text x="257" y="93" font-size="11" fill="#29473c">perimeter = 4λ</text>
+<text x="187" y="198" font-size="11" fill="#657178">scale λ</text>
+<text x="207" y="134.5" font-size="10" fill="#172229">λ = 4</text>
+</svg>
+<figcaption>Square example: at λ = 4, perimeter 16 and area 16. The crossing is an e-point.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="cube-lab" class="math-dark-section">
+<div class="section-shell">
+<div class="section-heading light-heading">
+<p class="eyebrow">02 / Change the dimension</p>
+<h2>The cube family keeps one clean rule.</h2>
+<p class="section-intro-light">An n-cube with side x has 2n facets, each an (n−1)-cube. Its boundary measure is 2n·x<sup>n−1</sup>; its interior measure is x<sup>n</sup>. Setting them equal gives the positive e-point x = 2n.</p>
+</div>
+<div class="interactive-card cube-lab">
+<div class="lab-copy">
+<label for="cube-dimension-full">Dimension <output id="cube-n-label" for="cube-dimension-full">4</output></label>
+<input id="cube-dimension-full" type="range" min="2" max="8" step="1" value="4" aria-describedby="cube-n-caption" />
+<p id="cube-n-name" class="lab-title" aria-live="polite">Tesseract · 4-cube</p>
+<p class="lab-equation">x = 2n = <strong id="cube-x-value">8</strong></p>
+<div class="measure-match math-measure-match">
+<div><span>Boundary measure</span><strong id="cube-s-value">4,096</strong></div>
+<span class="measure-equals" aria-hidden="true">=</span>
+<div><span>Interior measure</span><strong id="cube-v-value">4,096</strong></div>
+</div>
+<p id="cube-n-caption" class="math-caption light-caption">At this dimension, side length 8 is the e-point. Both measures are 8⁴.</p>
+</div>
+<figure class="cube-projection">
+<svg viewBox="0 0 360 240" role="img" aria-labelledby="cube-svg-title cube-svg-desc">
+<title id="cube-svg-title">A projection of a four-dimensional cube</title>
+<desc id="cube-svg-desc">Two offset squares connected at corresponding corners form a familiar projection of a tesseract.</desc>
+<path d="M71 59H205V193H71ZM134 28H268V162H134ZM71 59L134 28M205 59L268 28M205 193L268 162M71 193L134 162" fill="none" stroke="#a8b5a0" stroke-width="3"/>
+<circle cx="71" cy="59" r="4" fill="#f5f2ec"/><circle cx="205" cy="59" r="4" fill="#f5f2ec"/><circle cx="205" cy="193" r="4" fill="#f5f2ec"/><circle cx="71" cy="193" r="4" fill="#f5f2ec"/>
+<text x="180" y="226" text-anchor="middle" fill="#d0dbd3" font-size="12">projection of a 4-cube · dimensions beyond 3 need a projection</text>
+</svg>
+<figcaption>Higher-dimensional cubes can’t be drawn directly in 2D; this projection keeps the connection visible.</figcaption>
+</figure>
+</div>
+<div class="dimension-steps" aria-label="Cube e-point side length by dimension">
+<span>2D → 4</span><span>3D → 6</span><span>4D → 8</span><span>5D → 10</span><span>nD → 2n</span>
+</div>
+</div>
+</section>
+
+<section class="math-content-section">
+<div class="section-shell">
+<div class="section-heading">
+<p class="eyebrow">03 / Polygons and apothems</p>
+<h2>A regular polygon has apothem 2 at its equable scale.</h2>
+</div>
+<div class="math-two-column">
+<div class="prose">
+<p>For a regular polygon, area equals one half of perimeter times apothem: A = ½Pa. If A = P, then a = 2. That is true for every regular polygon <em>at the size where its area and perimeter match</em>; it is not a fixed apothem for every copy of the shape.</p>
+<div class="equation-card">
+<p class="equation-label">Regular m-gon at the e-point</p>
+<p class="display-equation">a = 2 &nbsp; · &nbsp; ℓ = 4 tan(π/m)</p>
+<p>Here ℓ is the side length. The number of sides changes the side length, while the apothem stays at 2.</p>
+</div>
+<p>Move the slider. The outline changes from triangle to dodecagon. The orange segment runs from the center to the midpoint of a side: that is the apothem.</p>
+</div>
+<div class="interactive-card polygon-lab">
+<label for="polygon-sides">Number of sides <output id="polygon-m-label" for="polygon-sides">5</output></label>
+<input id="polygon-sides" type="range" min="3" max="12" step="1" value="5" aria-describedby="polygon-caption" />
+<svg id="polygon-diagram" viewBox="0 0 320 320" role="img" aria-label="Regular polygon with apothem 2"></svg>
+<div class="compact-results">
+<div><span>Side length</span><strong id="polygon-side">2.91</strong></div>
+<div><span>Perimeter</span><strong id="polygon-perimeter">14.53</strong></div>
+<div><span>Area</span><strong id="polygon-area">14.53</strong></div>
+<div><span>Apothem</span><strong>2.00</strong></div>
+</div>
+<p id="polygon-caption" class="math-caption">At five sides, the polygon’s perimeter and area match; the apothem is 2.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="math-cream-section">
+<div class="section-shell">
+<div class="section-heading">
+<p class="eyebrow">04 / Other solved shapes</p>
+<h2>One balance condition, several geometries.</h2>
+</div>
+<div class="shape-labs-grid">
+<article class="interactive-card shape-lab">
+<p class="track-kicker">Rectangle · 2D</p>
+<h3>Stretch a rectangle</h3>
+<p>For sides a and b, perimeter equals area when 2/a + 2/b = 1. Choose a, and the other side follows.</p>
+<label for="rectangle-side">Side a <output id="rectangle-a-label" for="rectangle-side">4.0</output></label>
+<input id="rectangle-side" type="range" min="2.2" max="8" step="0.1" value="4" />
+<div class="lab-equation">b = 2a/(a − 2) = <strong id="rectangle-b-value">4.00</strong></div>
+<div class="compact-results"><div><span>Perimeter</span><strong id="rectangle-p-value">16.00</strong></div><div><span>Area</span><strong id="rectangle-area-value">16.00</strong></div></div>
+<p class="math-caption">The integer-sided solutions are 3 × 6 and 4 × 4 (up to swapping the sides).</p>
+</article>
+
+<article class="interactive-card shape-lab">
+<p class="track-kicker">Right triangle · 2D</p>
+<h3>Choose the leg ratio</h3>
+<p>Let t = b/a. Solving perimeter = area gives a = 2(1 + t + √(1 + t²))/t.</p>
+<label for="triangle-ratio">Leg ratio t = b/a <output id="triangle-t-label" for="triangle-ratio">2.40</output></label>
+<input id="triangle-ratio" type="range" min="0.5" max="4" step="0.01" value="2.4" />
+<div class="lab-equation">a, b, c = <strong id="triangle-sides">5.00, 12.00, 13.00</strong></div>
+<div class="compact-results"><div><span>Perimeter</span><strong id="triangle-p-value">30.00</strong></div><div><span>Area</span><strong id="triangle-area-value">30.00</strong></div></div>
+<p class="math-caption">At t = 12/5, the familiar 5–12–13 triangle is equable.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="math-dark-section inradius-section">
+<div class="section-shell theorem-grid">
+<div>
+<p class="eyebrow">05 / A higher-dimensional link</p>
+<h2>Why 2, 3, and then d?</h2>
+</div>
+<div class="prose prose-light">
+<p>If a convex d-dimensional polytope has an insphere of radius r tangent to every facet, joining the incenter to each facet partitions the shape into pyramids. Each pyramid has height r, so their volumes add to</p>
+<p class="theorem-equation">V = (r/d)S</p>
+<p>where S is total boundary measure. At the equable scale, V = S, so <strong>r = d</strong>. In 2D this is the apothem 2; in 3D it is the inradius 3. The 3D claim is correct for an equable tangential polyhedron, not for every polyhedron at every size.</p>
+<div class="equation-card equation-card-dark">
+<p class="equation-label">Added derivation · also added to the live draft</p>
+<p>For any fixed shape with unit-scale boundary S₀ and volume V₀, a dilation by λ gives S(λ) = λ<sup>d−1</sup>S₀ and V(λ) = λ<sup>d</sup>V₀. Their numerical values meet once, at λ<sub>e</sub> = S₀/V₀.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="math-content-section sphere-section">
+<div class="section-shell math-two-column">
+<div class="section-heading">
+<p class="eyebrow">06 / The sphere family</p>
+<h2>Round shapes follow the same dimension rule.</h2>
+</div>
+<div class="interactive-card sphere-lab">
+<p>For a d-dimensional ball of radius r, the ratio of boundary measure to volume is S/V = d/r. The e-radius is therefore r = d.</p>
+<label for="ball-dimension">Ball dimension <output id="ball-d-label" for="ball-dimension">3</output></label>
+<input id="ball-dimension" type="range" min="2" max="8" step="1" value="3" />
+<div class="sphere-visual" aria-hidden="true"><span id="sphere-radius-mark"></span><i></i></div>
+<div class="compact-results"><div><span>e-radius r</span><strong id="ball-r-value">3</strong></div><div><span>Boundary / volume</span><strong id="ball-ratio-value">3 / 3 = 1</strong></div></div>
+<p id="ball-d-caption" class="math-caption">A 3-ball (ordinary sphere and its interior) balances at radius 3.</p>
+</div>
+</div>
+</section>
+
+<section class="math-notes-section">
+<div class="section-shell notes-grid">
+<div>
+<p class="eyebrow">07 / What’s established so far</p>
+<h2>A working paper, with open edges.</h2>
+</div>
+<div class="prose">
+<p>The cube and sphere families have clean formulas, and the two-dimensional examples give concrete e-points. The draft’s higher-dimensional catalog is still exploratory; some entries are marked unknown. This lesson separates derived results from unfinished tables instead of filling gaps by guesswork.</p>
+<ul>
+<li><strong>General scale rule:</strong> a fixed shape has one positive e-scale λ<sub>e</sub> = S₀/V₀, when numerical measures use the same length unit.</li>
+<li><strong>Tangential-polytope theorem:</strong> V = (r/d)S, so an equable d-polytope with an insphere tangent to all facets has r = d.</li>
+<li><strong>Concrete examples:</strong> the equable rectangle family, right-triangle ratio formula, and regular m-gon side length above.</li>
+</ul>
+<p>These additions are mathematical derivations, not claims that every shape has the same e-point. The original live draft remains a work in progress.</p>
+<a class="button button-dark" href="https://docs.google.com/document/d/15jbNmVeF6EzIBCNgArEHTOXvjY95raD3X6KByIdaVTs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open Perfect Polychorons ↗</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer section-shell">
+<span>© 2026 Isaac Obert</span><span>Equable shapes · mathematics in progress</span><a href="index.html#research">Back to home ↑</a>
+</footer>
+<script>
+(() => {
+  const cube = document.getElementById('cube-dimension-full');
+  const cubeNames = {2:'Square · 2-cube',3:'Cube · 3-cube',4:'Tesseract · 4-cube'};
+  const numberFormat = new Intl.NumberFormat('en-US');
+  const updateCube = () => {
+    const n = Number(cube.value), x = 2*n;
+    const v = BigInt(x) ** BigInt(n);
+    const s = BigInt(2*n) * (BigInt(x) ** BigInt(n-1));
+    document.getElementById('cube-n-label').textContent = String(n);
+    document.getElementById('cube-n-name').textContent = cubeNames[n] || (n+'-cube');
+    document.getElementById('cube-x-value').textContent = String(x);
+    document.getElementById('cube-s-value').textContent = numberFormat.format(s);
+    document.getElementById('cube-v-value').textContent = numberFormat.format(v);
+    document.getElementById('cube-n-caption').textContent = 'At this dimension, side length '+x+' is the e-point. Both measures are '+x+'^'+n+'.';
+    cube.setAttribute('aria-valuetext',n+' dimensions');
+  };
+  cube.addEventListener('input',updateCube); updateCube();
+
+  const poly = document.getElementById('polygon-sides');
+  const updatePolygon = () => {
+    const m = Number(poly.value), side = 4*Math.tan(Math.PI/m), perimeter = m*side;
+    document.getElementById('polygon-m-label').textContent = String(m);
+    document.getElementById('polygon-side').textContent = side.toFixed(2);
+    document.getElementById('polygon-perimeter').textContent = perimeter.toFixed(2);
+    document.getElementById('polygon-area').textContent = perimeter.toFixed(2);
+    document.getElementById('polygon-caption').textContent = 'At '+m+' sides, perimeter and area both equal '+perimeter.toFixed(2)+'; apothem = 2.';
+    const cx=160, cy=160, R=70/Math.cos(Math.PI/m);
+    const pts=[];
+    for(let i=0;i<m;i++){const a=-Math.PI/2+i*2*Math.PI/m;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+    const polyline=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const mid=[(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2];
+    document.getElementById('polygon-diagram').innerHTML='<polygon points="'+polyline+'" fill="#ebe4d8" stroke="#29473c" stroke-width="3"/><line x1="'+cx+'" y1="'+cy+'" x2="'+mid[0].toFixed(1)+'" y2="'+mid[1].toFixed(1)+'" stroke="#c65e3b" stroke-width="4"/><circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#172229"/><text x="'+(mid[0]+6).toFixed(1)+'" y="'+(mid[1]+4).toFixed(1)+'" fill="#c65e3b" font-size="13" font-family="DM Mono,monospace">a = 2</text>';
+  };
+  poly.addEventListener('input',updatePolygon); updatePolygon();
+
+  const rect = document.getElementById('rectangle-side');
+  const updateRect = () => {
+    const a=Number(rect.value), b=2*a/(a-2), p=2*(a+b), area=a*b;
+    document.getElementById('rectangle-a-label').textContent=a.toFixed(1);
+    document.getElementById('rectangle-b-value').textContent=b.toFixed(2);
+    document.getElementById('rectangle-p-value').textContent=p.toFixed(2);
+    document.getElementById('rectangle-area-value').textContent=area.toFixed(2);
+  };
+  rect.addEventListener('input',updateRect); updateRect();
+
+  const tri = document.getElementById('triangle-ratio');
+  const updateTriangle = () => {
+    const t=Number(tri.value), a=2*(1+t+Math.sqrt(1+t*t))/t, b=t*a, c=a*Math.sqrt(1+t*t);
+    document.getElementById('triangle-t-label').textContent=t.toFixed(2);
+    document.getElementById('triangle-sides').textContent=a.toFixed(2)+', '+b.toFixed(2)+', '+c.toFixed(2);
+    document.getElementById('triangle-p-value').textContent=(a+b+c).toFixed(2);
+    document.getElementById('triangle-area-value').textContent=(a*b/2).toFixed(2);
+  };
+  tri.addEventListener('input',updateTriangle); updateTriangle();
+
+  const ball = document.getElementById('ball-dimension');
+  const updateBall = () => {
+    const d=Number(ball.value);
+    document.getElementById('ball-d-label').textContent=String(d);
+    document.getElementById('ball-r-value').textContent=String(d);
+    document.getElementById('ball-ratio-value').textContent=d+' / '+d+' = 1';
+    document.getElementById('ball-d-caption').textContent='A '+d+'-ball balances at radius '+d+'.';
+    document.getElementById('sphere-radius-mark').style.width=(Math.min(86,28+d*7))+'%';
+  };
+  ball.addEventListener('input',updateBall); updateBall();
+})();
+</script>
+</body>
+</html>
