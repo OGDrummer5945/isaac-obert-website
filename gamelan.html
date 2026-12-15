@@ -332,7 +332,7 @@
    const total=4*subdivisions;
    document.getElementById('density-rate-label').textContent=String(subdivisions);
    document.getElementById('density-rate-note').textContent=`${subdivisions} attack${subdivisions===1?'':'s'} in each pulse · ${total} grid event${total===1?'':'s'} across the cycle.`;
-   while(densitySvg.firstChild) densitySvg.removeChild(densitySvg.firstChild);
+   Array.from(densitySvg.children).slice(2).forEach(el=>el.remove());
    const rows=[{name:'Pulse',y:58},{name:'Part A',y:112},{name:'Part B',y:166},{name:'Composite',y:232}];
    rows.forEach(row=>{
     const labelEl=make('text',{x:18,y:row.y+5,fill:'#e9e5dc','font-size':13});
