@@ -14,7 +14,7 @@
 <header class="site-header">
 <a class="wordmark" href="index.html#top" aria-label="Isaac Obert home">IO<span>.</span></a>
 <nav aria-label="Primary navigation">
-<a href="index.html#about">About</a><a href="math.html">Mathematics</a><a href="gamelan.html" aria-current="page">Gamelan</a><a href="music.html">Music</a><a class="nav-contact" href="mailto:iobert5945@gmail.com">Contact</a>
+<a href="index.html#about">About</a><a href="math.html">Mathematics</a><a href="gamelan.html" aria-current="page">Gamelan</a><a href="music.html">Music</a><a href="notebook.html">Notebook</a><a class="nav-contact" href="mailto:iobert5945@gmail.com">Contact</a>
 </nav>
 </header>
 <main>
@@ -98,12 +98,8 @@
 
 <article class="listening-case listening-case-compact" id="duet-for-one-listening">
 <div class="case-heading"><span class="case-number">D</span><div><p class="track-kicker">Isaac Obert · original piano composition</p><h3>“Duet For One”</h3></div></div>
-<p class="case-summary">My two-piano piece uses a sixteenth-note chordal ostinato in Piano I over longer sonorities in Piano II. Listen to the recording, then compare measures 11–12 in the score excerpt below.</p>
-<div class="source-audio-card">
-<p class="track-kicker">Full piece · original recording</p>
-<audio controls preload="none" aria-label="Listen to Duet For One by Isaac Obert">
-<source src="audio/duet-for-one.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
-</div>
+<p class="case-summary">My two-piano piece places a sixteenth-note chordal ostinato in Piano I over longer sonorities in Piano II. The score guide below pairs the recording with a few focused ways to listen.</p>
+<a class="source-link" href="#duet-score-guide">Open the annotated score and listen ↓</a>
 </article>
 </div>
 </section>
@@ -269,15 +265,36 @@
 <img src="images/glass-mishima-opening.png" alt="Two-measure excerpt from the opening of Philip Glass’s Mishima/Closing for string quartet, showing the faster viola figure against repeated notes in the other parts" loading="lazy" />
 <figcaption><strong>Philip Glass, String Quartet No. 3, VI, “Mishima/Closing,” opening two measures.</strong> The violins and cello mark a steady pulse while the viola carries a quicker figure. I compare repeated motion and voice roles, not historical influence.</figcaption>
 </figure>
-<figure class="research-figure">
-<img src="images/duet-for-one-measures-11-12.png" alt="Isaac Obert’s score excerpt for measures 11 and 12 of Duet For One, showing a sixteenth-note chordal ostinato in Piano I over sustained parts in Piano II" loading="lazy" />
-<figcaption><strong>“Duet For One,” measures 11–12, my piano composition.</strong> Piano I’s sixteenth-note chordal ostinato sits above longer sonorities in Piano II. The repeated cell keeps the pulse stable while register and attack density create motion.</figcaption>
+<figure class="research-figure duet-score-guide" id="duet-score-guide" data-active-layer="both">
+<div class="annotated-score-wrap">
+<img src="images/duet-for-one-measures-11-12.png" alt="Isaac Obert’s score excerpt for measures 11 and 12 of Duet For One: Piano I has a sixteenth-note chordal ostinato above longer sonorities in Piano II" loading="lazy" />
+<span class="score-region score-region-piano-one" aria-hidden="true"></span>
+<span class="score-region score-region-piano-two" aria-hidden="true"></span>
+<span class="score-region score-region-barline" aria-hidden="true"></span>
+</div>
+<figcaption><strong>“Duet For One,” measures 11–12.</strong> Piano I’s sixteenth-note chordal ostinato sits above longer sonorities in Piano II. The repeated cell keeps the pulse stable while register and attack density create motion.</figcaption>
+<div class="duet-listening-guide">
+<p class="track-kicker">Annotated listening · choose a layer</p>
+<div class="duet-lens-controls" role="group" aria-label="Choose which part of Duet For One to follow">
+<button type="button" data-duet-lens="both" aria-pressed="true">Both parts</button>
+<button type="button" data-duet-lens="piano-one" aria-pressed="false">Piano I</button>
+<button type="button" data-duet-lens="piano-two" aria-pressed="false">Piano II</button>
+<button type="button" data-duet-lens="barline" aria-pressed="false">Measure 11 → 12</button>
+</div>
+<div class="duet-lens-copy" aria-live="polite">
+<strong id="duet-lens-title">Both piano parts</strong>
+<p id="duet-lens-description">Listen for the contrast: the repeated sixteenth-note attacks keep surface motion active while the longer sonorities give the phrase room to resonate.</p>
+</div>
+<audio controls preload="none" aria-label="Listen to Duet For One while following the score">
+<source src="audio/duet-for-one.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
+<p class="schematic-note">This guide focuses on the score excerpt. The controls highlight a part of the image and update the listening prompt; they do not seek the recording to a timecode.</p>
+</div>
 </figure>
 </div>
 </div>
 </section>
 
-<section class="gamelan-translation-section">
+<section id="translation" class="gamelan-translation-section">
 <div class="section-shell translation-grid">
 <div><p class="eyebrow">07 / What an arrangement changes</p><h2>A piano can carry the line without carrying the whole ensemble.</h2></div>
 <div class="translation-content">
@@ -327,6 +344,22 @@
   translation:{label:'Piano translation',title:'What does the arrangement keep or redistribute?',copy:'Compare register, attack, articulation, and phrase grouping. The piano duet can divide work between two players, while the source ensemble’s tuning and timbral blend remain specific to its instruments.',caption:'Listening prompt · identify one role preserved and one role changed by the piano version.',meter:78},
   motive:{label:'Motive & variation',title:'What repeats—and what changes?',copy:'A recurring motive may shift register, accent, duration, or surrounding texture. Similar repetition across pieces is an analytical resemblance; a claim of historical influence needs separate evidence.',caption:'Listening prompt · name the recurring cell, then note one transformation.',meter:48}
  };
+ const duetGuide=document.getElementById('duet-score-guide');
+ if(duetGuide){
+  const duetLensData={
+   both:{title:'Both piano parts',copy:'Listen for the contrast: the repeated sixteenth-note attacks keep surface motion active while the longer sonorities give the phrase room to resonate.',layer:'both'},
+   'piano-one':{title:'Piano I · repeated attacks',copy:'Follow the chordal sixteenth-note ostinato. The recurring cell makes the pulse feel steady while its register and attack density keep the surface moving.',layer:'piano-one'},
+   'piano-two':{title:'Piano II · sustained sonorities',copy:'Follow the longer-held sonorities beneath Piano I. Their slower attack rate creates a harmonic anchor and makes the ostinato’s speed easier to hear.',layer:'piano-two'},
+   barline:{title:'Measure 11 → measure 12',copy:'Measure 12 restates the cell. The final upper Piano I chord ties across the barline while Piano II continues its longer sonority, carrying continuity into the next measure.',layer:'barline'}
+  };
+  document.querySelectorAll('[data-duet-lens]').forEach(button=>button.addEventListener('click',()=>{
+   const item=duetLensData[button.dataset.duetLens];
+   duetGuide.dataset.activeLayer=item.layer;
+   document.querySelectorAll('[data-duet-lens]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   document.getElementById('duet-lens-title').textContent=item.title;
+   document.getElementById('duet-lens-description').textContent=item.copy;
+  }));
+ }
  const rateSlider=document.getElementById('density-rate');
  const densitySvg=document.getElementById('density-grid');
  if(rateSlider && densitySvg){
